@@ -1,0 +1,38 @@
+#include "bh1750.h"
+
+HAL_StatusTypeDef BH1750_Init(BH1750_HandleTypeDef *dev, I2C_HandleTypeDef *hi2c, uint8_t address)
+{
+    dev->hi2c = hi2c;
+    dev->address = address;
+
+    HAL_StatusTypeDef ret;
+
+    // Bật nguồn BH1750
+    ret = HAL_I2C_Master_Transmit(dev->hi2c, dev->address, (uint8_t*)&(uint8_t){BH1750_POWER_ON}, 1, HAL_MAX_DELAY);
+    if (ret != HAL_OK) return ret;
+
+    // Reset dữ liệu
+    ret = HAL_I2C_Master_Transmit(dev->hi2c, dev->address, (uint8_t*)&(uint8_t){BH1750_RESET}, 1, HAL_MAX_DELAY);
+    if (ret != HAL_OK) return ret;
+
+    // Chọn chế độ đo liên tục độ phân giải cao
+    ret = HAL_I2C_Master_Transmit(dev->hi2c, dev->address, (uint8_t*)&(uint8_t){BH1750_CONT_H_RES_MODE}, 1, HAL_MAX_DELAY);
+
+    return ret;
+}
+
+HAL_StatusTypeDef BH1750_ReadLux(BH1750_HandleTypeDef *dev, float *lux)
+{
+    uint8_t data[2];
+    HAL_StatusTypeDef ret;
+
+    // Đọc 2 byte từ cảm biến
+    ret = HAL_I2C_Master_Receive(dev->hi2c, dev->address, data, 2, HAL_MAX_DELAY);
+    if (ret != HAL_OK) return ret;
+
+    // Chuyển đổi sang lux
+    uint16_t raw = (data[0] << 8) | data[1];
+    *lux = (float)raw / 1.2f;   // hệ số từ datasheet BH1750
+
+    return HAL_OK;
+}

@@ -1,0 +1,10 @@
+23:21:52 **** Incremental Build of configuration Debug for project M6S2_UART_RX_POOLING_READSTRING ****
+make -j12 all 
+arm-none-eabi-size  M6S2_UART_RX_POOLING_READSTRING.elf 
+   text	   data	    bss	    dec	    hex	filename
+   6520	     12	   1660	   8192	   2000	M6S2_UART_RX_POOLING_READSTRING.elf
+Finished building: default.size.stdout
+ 
+
+23:21:53 Build Finished. 0 errors, 0 warnings. (took 199ms)
+

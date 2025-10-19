@@ -1,0 +1,28 @@
+#include "bh1750.h"
+
+#define BH1750_POWER_ON        0x01
+#define BH1750_CONT_H_RES_MODE 0x10
+
+int BH1750_Init(BH1750_HandleTypeDef *dev, uint8_t address)
+{
+    dev->address = address;
+
+    uint8_t cmd = BH1750_POWER_ON;
+    if (dev->i2c_write(dev->address, &cmd, 1) != 0) return -1;
+
+    cmd = BH1750_CONT_H_RES_MODE;
+    if (dev->i2c_write(dev->address, &cmd, 1) != 0) return -1;
+
+    return 0; // OK
+}
+
+int BH1750_ReadValue(BH1750_HandleTypeDef *dev, float *lux)
+{
+    uint8_t data[2];
+    if (dev->i2c_read(dev->address, data, 2) != 0) return -1;
+
+    uint16_t raw = (data[0] << 8) | data[1];
+    *lux = (float)raw / 1.2f;
+
+    return 0; // OK
+}

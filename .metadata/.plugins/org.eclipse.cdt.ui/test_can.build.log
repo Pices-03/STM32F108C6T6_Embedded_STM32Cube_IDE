@@ -1,0 +1,106 @@
+13:01:31 **** Build of configuration Debug for project test_can ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/system_stm32f1xx.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103xB -c -I../Core/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/system_stm32f1xx.d" -MT"Core/Src/system_stm32f1xx.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/system_stm32f1xx.o"
+../Core/Src/system_stm32f1xx.c: In function 'SystemClock_Config':
+../Core/Src/system_stm32f1xx.c:3:3: error: unknown type name 'RCC_OscInitTypeDef'
+    3 |   RCC_OscInitTypeDef RCC_OscInitStruct = {0};
+      |   ^~~~~~~~~~~~~~~~~~
+../Core/Src/system_stm32f1xx.c:4:3: error: unknown type name 'RCC_ClkInitTypeDef'
+    4 |   RCC_ClkInitTypeDef RCC_ClkInitStruct = {0};
+      |   ^~~~~~~~~~~~~~~~~~
+../Core/Src/system_stm32f1xx.c:8:20: error: request for member 'OscillatorType' in something not a structure or union
+    8 |   RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_HSE;
+      |                    ^
+../Core/Src/system_stm32f1xx.c:8:38: error: 'RCC_OSCILLATORTYPE_HSE' undeclared (first use in this function)
+    8 |   RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_HSE;
+      |                                      ^~~~~~~~~~~~~~~~~~~~~~
+../Core/Src/system_stm32f1xx.c:8:38: note: each undeclared identifier is reported only once for each function it appears in
+../Core/Src/system_stm32f1xx.c:9:20: error: request for member 'HSEState' in something not a structure or union
+    9 |   RCC_OscInitStruct.HSEState = RCC_HSE_ON;
+      |                    ^
+../Core/Src/system_stm32f1xx.c:9:32: error: 'RCC_HSE_ON' undeclared (first use in this function)
+    9 |   RCC_OscInitStruct.HSEState = RCC_HSE_ON;
+      |                                ^~~~~~~~~~
+../Core/Src/system_stm32f1xx.c:10:20: error: request for member 'HSEPredivValue' in something not a structure or union
+   10 |   RCC_OscInitStruct.HSEPredivValue = RCC_HSE_PREDIV_DIV1;
+      |                    ^
+../Core/Src/system_stm32f1xx.c:10:38: error: 'RCC_HSE_PREDIV_DIV1' undeclared (first use in this function)
+   10 |   RCC_OscInitStruct.HSEPredivValue = RCC_HSE_PREDIV_DIV1;
+      |                                      ^~~~~~~~~~~~~~~~~~~
+../Core/Src/system_stm32f1xx.c:11:20: error: request for member 'HSIState' in something not a structure or union
+   11 |   RCC_OscInitStruct.HSIState = RCC_HSI_ON;
+      |                    ^
+../Core/Src/system_stm32f1xx.c:11:32: error: 'RCC_HSI_ON' undeclared (first use in this function)
+   11 |   RCC_OscInitStruct.HSIState = RCC_HSI_ON;
+      |                                ^~~~~~~~~~
+../Core/Src/system_stm32f1xx.c:12:20: error: request for member 'PLL' in something not a structure or union
+   12 |   RCC_OscInitStruct.PLL.PLLState = RCC_PLL_ON;
+      |                    ^
+../Core/Src/system_stm32f1xx.c:12:36: error: 'RCC_PLL_ON' undeclared (first use in this function)
+   12 |   RCC_OscInitStruct.PLL.PLLState = RCC_PLL_ON;
+      |                                    ^~~~~~~~~~
+../Core/Src/system_stm32f1xx.c:13:20: error: request for member 'PLL' in something not a structure or union
+   13 |   RCC_OscInitStruct.PLL.PLLSource = RCC_PLLSOURCE_HSE;
+      |                    ^
+../Core/Src/system_stm32f1xx.c:13:37: error: 'RCC_PLLSOURCE_HSE' undeclared (first use in this function)
+   13 |   RCC_OscInitStruct.PLL.PLLSource = RCC_PLLSOURCE_HSE;
+      |                                     ^~~~~~~~~~~~~~~~~
+../Core/Src/system_stm32f1xx.c:14:20: error: request for member 'PLL' in something not a structure or union
+   14 |   RCC_OscInitStruct.PLL.PLLMUL = RCC_PLL_MUL9;
+      |                    ^
+../Core/Src/system_stm32f1xx.c:14:34: error: 'RCC_PLL_MUL9' undeclared (first use in this function)
+   14 |   RCC_OscInitStruct.PLL.PLLMUL = RCC_PLL_MUL9;
+      |                                  ^~~~~~~~~~~~
+../Core/Src/system_stm32f1xx.c:15:3: warning: implicit declaration of function 'HAL_RCC_OscConfig' [-Wimplicit-function-declaration]
+   15 |   HAL_RCC_OscConfig(&RCC_OscInitStruct);
+      |   ^~~~~~~~~~~~~~~~~
+../Core/Src/system_stm32f1xx.c:19:20: error: request for member 'ClockType' in something not a structure or union
+   19 |   RCC_ClkInitStruct.ClockType = RCC_CLOCKTYPE_HCLK|RCC_CLOCKTYPE_SYSCLK
+      |                    ^
+../Core/Src/system_stm32f1xx.c:19:33: error: 'RCC_CLOCKTYPE_HCLK' undeclared (first use in this function)
+   19 |   RCC_ClkInitStruct.ClockType = RCC_CLOCKTYPE_HCLK|RCC_CLOCKTYPE_SYSCLK
+      |                                 ^~~~~~~~~~~~~~~~~~
+../Core/Src/system_stm32f1xx.c:19:52: error: 'RCC_CLOCKTYPE_SYSCLK' undeclared (first use in this function)
+   19 |   RCC_ClkInitStruct.ClockType = RCC_CLOCKTYPE_HCLK|RCC_CLOCKTYPE_SYSCLK
+      |                                                    ^~~~~~~~~~~~~~~~~~~~
+../Core/Src/system_stm32f1xx.c:20:32: error: 'RCC_CLOCKTYPE_PCLK1' undeclared (first use in this function)
+   20 |                               |RCC_CLOCKTYPE_PCLK1|RCC_CLOCKTYPE_PCLK2;
+      |                                ^~~~~~~~~~~~~~~~~~~
+../Core/Src/system_stm32f1xx.c:20:52: error: 'RCC_CLOCKTYPE_PCLK2' undeclared (first use in this function)
+   20 |                               |RCC_CLOCKTYPE_PCLK1|RCC_CLOCKTYPE_PCLK2;
+      |                                                    ^~~~~~~~~~~~~~~~~~~
+../Core/Src/system_stm32f1xx.c:21:20: error: request for member 'SYSCLKSource' in something not a structure or union
+   21 |   RCC_ClkInitStruct.SYSCLKSource = RCC_SYSCLKSOURCE_PLLCLK;
+      |                    ^
+../Core/Src/system_stm32f1xx.c:21:36: error: 'RCC_SYSCLKSOURCE_PLLCLK' undeclared (first use in this function)
+   21 |   RCC_ClkInitStruct.SYSCLKSource = RCC_SYSCLKSOURCE_PLLCLK;
+      |                                    ^~~~~~~~~~~~~~~~~~~~~~~
+../Core/Src/system_stm32f1xx.c:22:20: error: request for member 'AHBCLKDivider' in something not a structure or union
+   22 |   RCC_ClkInitStruct.AHBCLKDivider = RCC_SYSCLK_DIV1;
+      |                    ^
+../Core/Src/system_stm32f1xx.c:22:37: error: 'RCC_SYSCLK_DIV1' undeclared (first use in this function)
+   22 |   RCC_ClkInitStruct.AHBCLKDivider = RCC_SYSCLK_DIV1;
+      |                                     ^~~~~~~~~~~~~~~
+../Core/Src/system_stm32f1xx.c:23:20: error: request for member 'APB1CLKDivider' in something not a structure or union
+   23 |   RCC_ClkInitStruct.APB1CLKDivider = RCC_HCLK_DIV2;
+      |                    ^
+../Core/Src/system_stm32f1xx.c:23:38: error: 'RCC_HCLK_DIV2' undeclared (first use in this function)
+   23 |   RCC_ClkInitStruct.APB1CLKDivider = RCC_HCLK_DIV2;
+      |                                      ^~~~~~~~~~~~~
+../Core/Src/system_stm32f1xx.c:24:20: error: request for member 'APB2CLKDivider' in something not a structure or union
+   24 |   RCC_ClkInitStruct.APB2CLKDivider = RCC_HCLK_DIV1;
+      |                    ^
+../Core/Src/system_stm32f1xx.c:24:38: error: 'RCC_HCLK_DIV1' undeclared (first use in this function)
+   24 |   RCC_ClkInitStruct.APB2CLKDivider = RCC_HCLK_DIV1;
+      |                                      ^~~~~~~~~~~~~
+../Core/Src/system_stm32f1xx.c:25:3: warning: implicit declaration of function 'HAL_RCC_ClockConfig' [-Wimplicit-function-declaration]
+   25 |   HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_2);
+      |   ^~~~~~~~~~~~~~~~~~~
+../Core/Src/system_stm32f1xx.c:25:43: error: 'FLASH_LATENCY_2' undeclared (first use in this function)
+   25 |   HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_2);
+      |                                           ^~~~~~~~~~~~~~~
+make: *** [Core/Src/subdir.mk:40: Core/Src/system_stm32f1xx.o] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+
+13:01:32 Build Failed. 31 errors, 2 warnings. (took 257ms)
+

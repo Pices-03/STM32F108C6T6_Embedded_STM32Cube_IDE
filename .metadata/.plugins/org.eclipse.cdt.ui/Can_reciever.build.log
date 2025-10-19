@@ -1,0 +1,26 @@
+10:57:42 **** Incremental Build of configuration Debug for project Can_reciever ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103xB -c -I../Core/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c:62:20: warning: unsigned conversion from 'int' to 'uint8_t' {aka 'unsigned char'} changes value from '500' to '244' [-Woverflow]
+   62 | uint8_t delayLED = 500; // mặc định 500ms
+      |                    ^~~
+arm-none-eabi-gcc -o "Can_reciever.elf" @"objects.list"   -mcpu=cortex-m3 -T"D:\RTOS\Can_reciever\STM32F103C8TX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Can_reciever.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: Can_reciever.elf
+ 
+arm-none-eabi-size  Can_reciever.elf 
+arm-none-eabi-objdump -h -S Can_reciever.elf  > "Can_reciever.list"
+arm-none-eabi-objcopy  -O ihex Can_reciever.elf  "Can_reciever.hex"
+   text	   data	    bss	    dec	    hex	filename
+   7948	     16	   1688	   9652	   25b4	Can_reciever.elf
+arm-none-eabi-objcopy  -O binary Can_reciever.elf  "Can_reciever.bin"
+Finished building: default.size.stdout
+ 
+Finished building: Can_reciever.hex
+Finished building: Can_reciever.bin
+ 
+Finished building: Can_reciever.list
+ 
+ 
+
+10:57:43 Build Finished. 0 errors, 1 warnings. (took 1s.57ms)
+

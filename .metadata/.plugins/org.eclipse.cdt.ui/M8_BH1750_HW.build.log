@@ -1,0 +1,24 @@
+23:27:54 **** Incremental Build of configuration Debug for project M8_BH1750_HW ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103x6 -c -I../Core/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:136:59: warning: 'sprintf' may write a terminating nul past the end of the destination [-Wformat-overflow=]
+  136 |               sprintf(uartBuf, "Read #%lu: Lux = %u lx\r\n", counter, lux);
+      |                                                           ^
+../Core/Src/main.c:136:15: note: 'sprintf' output between 22 and 35 bytes into a destination of size 25
+  136 |               sprintf(uartBuf, "Read #%lu: Lux = %u lx\r\n", counter, lux);
+      |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+arm-none-eabi-gcc -o "M8_BH1750_HW.elf" @"objects.list"   -mcpu=cortex-m3 -T"D:\RTOS\M8_BH1750_HW\STM32F103C6TX_FLASH.ld" --specs=nosys.specs -Wl,-Map="M8_BH1750_HW.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: M8_BH1750_HW.elf
+ 
+arm-none-eabi-size  M8_BH1750_HW.elf 
+arm-none-eabi-objdump -h -S M8_BH1750_HW.elf  > "M8_BH1750_HW.list"
+   text	   data	    bss	    dec	    hex	filename
+  15140	     92	   2092	  17324	   43ac	M8_BH1750_HW.elf
+Finished building: default.size.stdout
+ 
+Finished building: M8_BH1750_HW.list
+ 
+
+23:27:55 Build Finished. 0 errors, 1 warnings. (took 661ms)
+

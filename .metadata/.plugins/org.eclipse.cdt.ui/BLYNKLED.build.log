@@ -1,0 +1,10 @@
+23:21:48 **** Incremental Build of configuration Debug for project BLYNKLED ****
+make -j12 all 
+arm-none-eabi-size  BLYNKLED.elf 
+   text	   data	    bss	    dec	    hex	filename
+   5156	     12	   1644	   6812	   1a9c	BLYNKLED.elf
+Finished building: default.size.stdout
+ 
+
+23:21:48 Build Finished. 0 errors, 0 warnings. (took 230ms)
+

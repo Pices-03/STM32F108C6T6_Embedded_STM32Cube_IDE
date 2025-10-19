@@ -1,0 +1,10 @@
+23:21:53 **** Incremental Build of configuration Debug for project M7S1_ADC_POOLING ****
+make -j12 all 
+arm-none-eabi-size  M7S1_ADC_POOLING.elf 
+   text	   data	    bss	    dec	    hex	filename
+  12132	     12	   1700	  13844	   3614	M7S1_ADC_POOLING.elf
+Finished building: default.size.stdout
+ 
+
+23:21:54 Build Finished. 0 errors, 0 warnings. (took 201ms)
+

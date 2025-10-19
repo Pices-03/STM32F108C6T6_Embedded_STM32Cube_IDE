@@ -1,0 +1,10 @@
+23:21:48 **** Incremental Build of configuration Debug for project LED7_74HC595 ****
+make -j12 all 
+arm-none-eabi-size  LED7_74HC595.elf 
+   text	   data	    bss	    dec	    hex	filename
+   4728	     24	   1568	   6320	   18b0	LED7_74HC595.elf
+Finished building: default.size.stdout
+ 
+
+23:21:48 Build Finished. 0 errors, 0 warnings. (took 212ms)
+

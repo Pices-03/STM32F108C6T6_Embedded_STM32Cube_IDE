@@ -1,0 +1,10 @@
+11:49:14 **** Incremental Build of configuration Debug for project can ****
+make -j12 all 
+arm-none-eabi-size  can.elf 
+   text	   data	    bss	    dec	    hex	filename
+  10456	     20	   1692	  12168	   2f88	can.elf
+Finished building: default.size.stdout
+ 
+
+11:49:15 Build Finished. 0 errors, 0 warnings. (took 198ms)
+

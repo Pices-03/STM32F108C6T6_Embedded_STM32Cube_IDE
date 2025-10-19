@@ -1,0 +1,21 @@
+#include "bh1750.h"
+
+HAL_StatusTypeDef BH1750_Init(BH1750_HandleTypeDef *dev, I2C_HandleTypeDef *hi2c, uint8_t address)
+{
+    dev->hi2c = hi2c;
+    dev->address = address;
+
+    uint8_t cmd = BH1750_CONT_H_RES_MODE;
+    return HAL_I2C_Master_Transmit(dev->hi2c, dev->address, &cmd, 1, HAL_MAX_DELAY);
+}
+
+float BH1750_ReadLux(BH1750_HandleTypeDef *dev)
+{
+    uint8_t data[2];
+    if (HAL_I2C_Master_Receive(dev->hi2c, dev->address, data, 2, HAL_MAX_DELAY) != HAL_OK) {
+        return -1.0f;   // lỗi
+    }
+
+    uint16_t raw = (data[0] << 8) | data[1];
+    return (float)raw / 1.2f;
+}

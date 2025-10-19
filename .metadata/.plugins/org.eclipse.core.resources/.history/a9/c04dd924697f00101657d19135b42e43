@@ -1,0 +1,50 @@
+/*
+ * bh1750.c
+ *
+ *  Created on: Aug 22, 2025
+ *      Author: PC
+ */
+#include "bh1750.h"
+
+HAL_StatusTypeDef BH1750_Init(BH1750_HandleTypeDef *dev, I2C_HandleTypeDef *hi2c) {
+    dev->hi2c = hi2c;
+    dev->address = BH1750_ADDRESS;
+
+    uint8_t cmd;
+
+    // Power on
+    cmd = BH1750_POWER_ON;
+    if (HAL_I2C_Master_Transmit(dev->hi2c, dev->address, &cmd, 1, HAL_MAX_DELAY) != HAL_OK)
+        return HAL_ERROR;
+
+    HAL_Delay(10);
+
+    // Reset
+    cmd = BH1750_RESET;
+    if (HAL_I2C_Master_Transmit(dev->hi2c, dev->address, &cmd, 1, HAL_MAX_DELAY) != HAL_OK)
+        return HAL_ERROR;
+
+    HAL_Delay(10);
+
+    // Set chế độ đo (Continuous High Resolution Mode)
+    cmd = BH1750_CONT_HRES;
+    if (HAL_I2C_Master_Transmit(dev->hi2c, dev->address, &cmd, 1, HAL_MAX_DELAY) != HAL_OK)
+        return HAL_ERROR;
+
+    HAL_Delay(200);
+
+    return HAL_OK;
+}
+
+float BH1750_ReadLux(BH1750_HandleTypeDef *dev) {
+    uint8_t data[2];
+    if (HAL_I2C_Master_Receive(dev->hi2c, dev->address, data, 2, HAL_MAX_DELAY) != HAL_OK)
+        return -1;
+
+    uint16_t raw = (data[0] << 8) | data[1];
+    float lux = (float)raw / 1.2f;
+
+    return lux;
+}
+
+

@@ -1,0 +1,10 @@
+23:21:49 **** Incremental Build of configuration Debug for project M2S1_GPIOOUTPUT ****
+make -j12 all 
+arm-none-eabi-size  M2S1_GPIOOUTPUT.elf 
+   text	   data	    bss	    dec	    hex	filename
+   4600	     12	   1572	   6184	   1828	M2S1_GPIOOUTPUT.elf
+Finished building: default.size.stdout
+ 
+
+23:21:49 Build Finished. 0 errors, 0 warnings. (took 149ms)
+

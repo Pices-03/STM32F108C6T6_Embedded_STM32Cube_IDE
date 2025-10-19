@@ -1,0 +1,51 @@
+#include "bh1750.h"
+#include <stdint.h>
+
+/**
+ * @brief Gửi lệnh tới BH1750
+ * @param hi2c Con trỏ tới handle I2C
+ * @param command Lệnh cần gửi
+ * @return HAL_StatusTypeDef Trạng thái gửi
+ */
+static HAL_StatusTypeDef BH1750_SendCommand(I2C_HandleTypeDef *hi2c, uint8_t command) {
+    return HAL_I2C_Master_Transmit(hi2c, BH1750_ADDR, &command, 1, HAL_MAX_DELAY);
+}
+
+/**
+ * @brief Khởi tạo cảm biến BH1750
+ * @param hi2c Con trỏ tới handle I2C
+ * @return HAL_StatusTypeDef Trạng thái khởi tạo
+ */
+HAL_StatusTypeDef BH1750_Init(I2C_HandleTypeDef *hi2c) {
+    // Bật nguồn BH1750
+    HAL_StatusTypeDef status = BH1750_SendCommand(hi2c, BH1750_POWER_ON);
+    if (status != HAL_OK) return status;
+
+    // Reset cảm biến
+    status = BH1750_SendCommand(hi2c, BH1750_RESET);
+    if (status != HAL_OK) return status;
+
+    // Cấu hình chế độ đo liên tục, độ phân giải cao
+    status = BH1750_SendCommand(hi2c, BH1750_CONTINUOUS_H_RES);
+    return status;
+}
+
+/**
+ * @brief Đọc giá trị ánh sáng từ BH1750
+ * @param hi2c Con trỏ tới handle I2C
+ * @param lux Con trỏ để lưu giá trị ánh sáng (lux)
+ * @return HAL_StatusTypeDef Trạng thái đọc
+ */
+HAL_StatusTypeDef BH1750_ReadLux(I2C_HandleTypeDef *hi2c, float *lux) {
+    uint8_t data[2];
+
+    // Đọc 2 byte dữ liệu từ BH1750
+    HAL_StatusTypeDef status = HAL_I2C_Master_Receive(hi2c, BH1750_ADDR, data, 2, HAL_MAX_DELAY);
+    if (status != HAL_OK) return status;
+
+    // Tính toán giá trị lux
+    uint16_t raw_lux = (data[0] << 8) | data[1];
+    *lux = (float)raw_lux / 1.2; // Chuyển đổi sang lux theo datasheet
+
+    return HAL_OK;
+}

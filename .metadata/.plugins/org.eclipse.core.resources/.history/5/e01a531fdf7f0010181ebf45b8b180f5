@@ -1,0 +1,21 @@
+#ifndef __BH1750_H
+#define __BH1750_H
+
+#include <stdint.h>
+
+/* Địa chỉ I2C (7-bit) của BH1750 */
+#define BH1750_ADDR_LOW   0x23
+#define BH1750_ADDR_HIGH  0x5C
+
+/* Struct cho BH1750, người dùng cung cấp hàm I2C */
+typedef struct {
+    int (*i2c_write)(uint8_t dev_addr, const uint8_t *data, uint16_t len);
+    int (*i2c_read)(uint8_t dev_addr, uint8_t *data, uint16_t len);
+    uint8_t address;
+} BH1750_HandleTypeDef;
+
+/* API chính */
+int BH1750_Init(BH1750_HandleTypeDef *dev, uint8_t address);
+int BH1750_ReadValue(BH1750_HandleTypeDef *dev, float *lux);
+
+#endif /* __BH1750_H */

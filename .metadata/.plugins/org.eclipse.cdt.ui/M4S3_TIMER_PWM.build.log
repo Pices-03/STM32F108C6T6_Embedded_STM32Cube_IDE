@@ -1,0 +1,10 @@
+23:21:51 **** Incremental Build of configuration Debug for project M4S3_TIMER_PWM ****
+make -j12 all 
+arm-none-eabi-size  M4S3_TIMER_PWM.elf 
+   text	   data	    bss	    dec	    hex	filename
+   7952	     16	   1640	   9608	   2588	M4S3_TIMER_PWM.elf
+Finished building: default.size.stdout
+ 
+
+23:21:52 Build Finished. 0 errors, 0 warnings. (took 235ms)
+

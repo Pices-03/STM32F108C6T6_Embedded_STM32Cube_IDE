@@ -1,0 +1,10 @@
+23:21:56 **** Incremental Build of configuration Debug for project Toggle_LED ****
+make -j12 all 
+arm-none-eabi-size  Toggle_LED.elf 
+   text	   data	    bss	    dec	    hex	filename
+   4692	     12	   1572	   6276	   1884	Toggle_LED.elf
+Finished building: default.size.stdout
+ 
+
+23:21:56 Build Finished. 0 errors, 0 warnings. (took 202ms)
+

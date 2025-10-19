@@ -1,0 +1,30 @@
+/*
+ * bh1750.h
+ *
+ *  Created on: Aug 22, 2025
+ *      Author: PC
+ */
+
+#ifndef INC_BH1750_H_
+#define INC_BH1750_H_
+
+#include "stm32f1xx_hal.h"
+
+// Địa chỉ I2C của BH1750 (ADDR pin = GND)
+#define BH1750_ADDR_LOW   (0x23 << 1)  // 7-bit addr = 0x23 => HAL dùng 8-bit addr
+#define BH1750_ADDR_HIGH  (0x5C << 1)  // nếu ADDR pin = VCC
+
+// Các chế độ đo của BH1750
+#define BH1750_CONT_HIGH_RES_MODE   0x10  // 1 lx resolution, 120ms
+#define BH1750_CONT_HIGH_RES_MODE_2 0x11  // 0.5 lx resolution, 120ms
+#define BH1750_CONT_LOW_RES_MODE    0x13  // 4 lx resolution, 16ms
+
+#define BH1750_ONE_TIME_HIGH_RES_MODE   0x20
+#define BH1750_ONE_TIME_HIGH_RES_MODE_2 0x21
+#define BH1750_ONE_TIME_LOW_RES_MODE    0x23
+
+// Các hàm sử dụng
+HAL_StatusTypeDef BH1750_Init(I2C_HandleTypeDef *hi2c, uint8_t address);
+HAL_StatusTypeDef BH1750_ReadLux(float *lux);
+
+#endif /* INC_BH1750_H_ */

@@ -1,0 +1,10 @@
+23:21:54 **** Incremental Build of configuration Debug for project M7S2_ADC_MAF ****
+make -j12 all 
+arm-none-eabi-size  M7S2_ADC_MAF.elf 
+   text	   data	    bss	    dec	    hex	filename
+   7820	     12	   1636	   9468	   24fc	M7S2_ADC_MAF.elf
+Finished building: default.size.stdout
+ 
+
+23:21:54 Build Finished. 0 errors, 0 warnings. (took 152ms)
+

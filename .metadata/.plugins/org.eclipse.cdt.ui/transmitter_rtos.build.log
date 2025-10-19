@@ -1,0 +1,50 @@
+02:00:54 **** Incremental Build of configuration Debug for project transmitter_rtos ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103xB -c -I../Core/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM3 -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc "../Core/Src/mcp2515.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103xB -c -I../Core/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM3 -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/mcp2515.d" -MT"Core/Src/mcp2515.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/mcp2515.o"
+In file included from ../Core/Src/mcp2515.c:1:
+../Core/Inc/mcp2515.h:4:10: fatal error: SPI.h: No such file or directory
+    4 | #include <SPI.h>
+      |          ^~~~~~~
+compilation terminated.
+make: *** [Core/Src/subdir.mk:40: Core/Src/mcp2515.o] Error 1
+make: *** Waiting for unfinished jobs....
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:75:3: warning: implicit declaration of function 'mcp2515_reset' [-Wimplicit-function-declaration]
+   75 |   mcp2515_reset();
+      |   ^~~~~~~~~~~~~
+../Core/Src/main.c:77:3: warning: implicit declaration of function 'mcp2515_setBitrate' [-Wimplicit-function-declaration]
+   77 |   mcp2515_setBitrate(CAN_125KBPS, MCP_8MHZ);
+      |   ^~~~~~~~~~~~~~~~~~
+../Core/Src/main.c:77:22: error: 'CAN_125KBPS' undeclared (first use in this function)
+   77 |   mcp2515_setBitrate(CAN_125KBPS, MCP_8MHZ);
+      |                      ^~~~~~~~~~~
+../Core/Src/main.c:77:22: note: each undeclared identifier is reported only once for each function it appears in
+../Core/Src/main.c:77:35: error: 'MCP_8MHZ' undeclared (first use in this function)
+   77 |   mcp2515_setBitrate(CAN_125KBPS, MCP_8MHZ);
+      |                                   ^~~~~~~~
+../Core/Src/main.c:78:3: warning: implicit declaration of function 'mcp2515_setNormalMode' [-Wimplicit-function-declaration]
+   78 |   mcp2515_setNormalMode();
+      |   ^~~~~~~~~~~~~~~~~~~~~
+../Core/Src/main.c: In function 'StartDefaultTask':
+../Core/Src/main.c:90:8: error: invalid use of undefined type 'struct can_frame'
+   90 |   frame.can_id = 0x100;
+      |        ^
+../Core/Src/main.c:91:8: error: invalid use of undefined type 'struct can_frame'
+   91 |   frame.can_dlc = 1;
+      |        ^
+../Core/Src/main.c:96:10: error: invalid use of undefined type 'struct can_frame'
+   96 |     frame.data[0] = distance;
+      |          ^
+../Core/Src/main.c:98:5: warning: implicit declaration of function 'mcp2515_sendMessage' [-Wimplicit-function-declaration]
+   98 |     mcp2515_sendMessage(&frame);
+      |     ^~~~~~~~~~~~~~~~~~~
+../Core/Src/main.c: At top level:
+../Core/Src/main.c:18:18: error: storage size of 'frame' isn't known
+   18 | struct can_frame frame;
+      |                  ^~~~~
+make: *** [Core/Src/subdir.mk:40: Core/Src/main.o] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+
+02:00:57 Build Failed. 10 errors, 4 warnings. (took 2s.656ms)
+

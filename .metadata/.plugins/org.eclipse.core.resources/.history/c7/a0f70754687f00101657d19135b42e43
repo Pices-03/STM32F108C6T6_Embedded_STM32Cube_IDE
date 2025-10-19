@@ -1,0 +1,20 @@
+/*
+ * bh1750.h
+ *
+ *  Created on: Aug 22, 2025
+ *      Author: PC
+ */
+
+#ifndef INC_BH1750_H_
+#define INC_BH1750_H_
+
+#include "stm32f1xx_hal.h"
+
+// Địa chỉ I2C của BH1750 (ADDR pin = GND)
+#define BH1750_ADDR_LOW   (0x23 << 1)  // 7-bit addr = 0x23 => HAL dùng 8-bit addr
+#define BH1750_ADDR_HIGH  (0x5C << 1)  // nếu ADDR pin = VCC
+// Các hàm sử dụng
+HAL_StatusTypeDef BH1750_Init(I2C_HandleTypeDef *hi2c, uint8_t address);
+HAL_StatusTypeDef BH1750_ReadLux(float *lux);
+
+#endif /* INC_BH1750_H_ */

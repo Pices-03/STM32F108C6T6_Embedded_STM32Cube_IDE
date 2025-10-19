@@ -1,0 +1,10 @@
+23:21:51 **** Incremental Build of configuration Debug for project M4S2_TIM_TimebaseLAB1 ****
+make -j12 all 
+arm-none-eabi-size  M4S2_TIM_TimebaseLAB1.elf 
+   text	   data	    bss	    dec	    hex	filename
+   7500	     16	   1648	   9164	   23cc	M4S2_TIM_TimebaseLAB1.elf
+Finished building: default.size.stdout
+ 
+
+23:21:51 Build Finished. 0 errors, 0 warnings. (took 204ms)
+

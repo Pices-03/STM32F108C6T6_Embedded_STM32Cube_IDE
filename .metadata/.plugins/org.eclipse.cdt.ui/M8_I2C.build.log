@@ -1,0 +1,10 @@
+23:21:55 **** Incremental Build of configuration Debug for project M8_I2C ****
+make -j12 all 
+arm-none-eabi-size  M8_I2C.elf 
+   text	   data	    bss	    dec	    hex	filename
+   5316	     12	   1652	   6980	   1b44	M8_I2C.elf
+Finished building: default.size.stdout
+ 
+
+23:21:56 Build Finished. 0 errors, 0 warnings. (took 146ms)
+

@@ -1,0 +1,10 @@
+23:21:49 **** Incremental Build of configuration Debug for project M3S1_INTERRUPT ****
+make -j12 all 
+arm-none-eabi-size  M3S1_INTERRUPT.elf 
+   text	   data	    bss	    dec	    hex	filename
+   5004	     12	   1572	   6588	   19bc	M3S1_INTERRUPT.elf
+Finished building: default.size.stdout
+ 
+
+23:21:50 Build Finished. 0 errors, 0 warnings. (took 195ms)
+

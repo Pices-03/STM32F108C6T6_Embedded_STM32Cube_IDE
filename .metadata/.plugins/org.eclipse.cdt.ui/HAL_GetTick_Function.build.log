@@ -1,0 +1,10 @@
+10:03:59 **** Incremental Build of configuration Debug for project HAL_GetTick_Function ****
+make -j12 all 
+arm-none-eabi-size  HAL_GetTick_Function.elf 
+   text	   data	    bss	    dec	    hex	filename
+   4832	     12	   1572	   6416	   1910	HAL_GetTick_Function.elf
+Finished building: default.size.stdout
+ 
+
+10:03:59 Build Finished. 0 errors, 0 warnings. (took 206ms)
+

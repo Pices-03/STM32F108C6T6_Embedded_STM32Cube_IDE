@@ -1,0 +1,10 @@
+23:21:50 **** Incremental Build of configuration Debug for project M3S2_EXIT_BUTTON_ON_OFF ****
+make -j12 all 
+arm-none-eabi-size  M3S2_EXIT_BUTTON_ON_OFF.elf 
+   text	   data	    bss	    dec	    hex	filename
+   5004	     12	   1580	   6596	   19c4	M3S2_EXIT_BUTTON_ON_OFF.elf
+Finished building: default.size.stdout
+ 
+
+23:21:50 Build Finished. 0 errors, 0 warnings. (took 155ms)
+

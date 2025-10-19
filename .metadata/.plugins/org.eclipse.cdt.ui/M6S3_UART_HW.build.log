@@ -1,0 +1,10 @@
+23:21:53 **** Incremental Build of configuration Debug for project M6S3_UART_HW ****
+make -j12 all 
+arm-none-eabi-size  M6S3_UART_HW.elf 
+   text	   data	    bss	    dec	    hex	filename
+  10876	     12	   1724	  12612	   3144	M6S3_UART_HW.elf
+Finished building: default.size.stdout
+ 
+
+23:21:53 Build Finished. 0 errors, 0 warnings. (took 195ms)
+

@@ -1,0 +1,10 @@
+23:21:49 **** Incremental Build of configuration Debug for project M2S2_GPIO_INPUT ****
+make -j12 all 
+arm-none-eabi-size  M2S2_GPIO_INPUT.elf 
+   text	   data	    bss	    dec	    hex	filename
+   4632	     12	   1572	   6216	   1848	M2S2_GPIO_INPUT.elf
+Finished building: default.size.stdout
+ 
+
+23:21:49 Build Finished. 0 errors, 0 warnings. (took 145ms)
+

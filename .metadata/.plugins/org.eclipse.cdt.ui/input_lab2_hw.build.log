@@ -1,0 +1,10 @@
+23:21:57 **** Incremental Build of configuration Debug for project input_lab2_hw ****
+make -j12 all 
+arm-none-eabi-size  input_lab2_hw.elf 
+   text	   data	    bss	    dec	    hex	filename
+   4832	     12	   1572	   6416	   1910	input_lab2_hw.elf
+Finished building: default.size.stdout
+ 
+
+23:21:57 Build Finished. 0 errors, 0 warnings. (took 201ms)
+

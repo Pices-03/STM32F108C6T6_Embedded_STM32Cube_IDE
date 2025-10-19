@@ -1,0 +1,38 @@
+/*
+ * bh1750.c
+ *
+ *  Created on: Aug 22, 2025
+ *      Author: PC
+ */
+#include "bh1750.h"
+
+static I2C_HandleTypeDef *bh1750_i2c;
+static uint8_t bh1750_address;
+
+// Khởi tạo: lưu handle I2C và địa chỉ
+HAL_StatusTypeDef BH1750_Init(I2C_HandleTypeDef *hi2c, uint8_t address)
+{
+    bh1750_i2c = hi2c;
+    bh1750_address = address;
+
+    // Power on
+    uint8_t cmd = 0x01; // Power ON
+    return HAL_I2C_Master_Transmit(bh1750_i2c, bh1750_address, &cmd, 1, HAL_MAX_DELAY);
+}
+
+// Đọc dữ liệu lux
+HAL_StatusTypeDef BH1750_ReadLux(float *lux)
+{
+    uint8_t data[2];
+    HAL_StatusTypeDef ret;
+
+    ret = HAL_I2C_Master_Receive(bh1750_i2c, bh1750_address, data, 2, HAL_MAX_DELAY);
+    if (ret != HAL_OK) return ret;
+
+    uint16_t raw = (data[0] << 8) | data[1];
+    *lux = (float)raw / 1.2f;   // công thức
+
+    return HAL_OK;
+}
+
+

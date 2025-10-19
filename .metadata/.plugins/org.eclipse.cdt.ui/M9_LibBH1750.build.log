@@ -1,0 +1,10 @@
+23:21:56 **** Incremental Build of configuration Debug for project M9_LibBH1750 ****
+make -j12 all 
+arm-none-eabi-size  M9_LibBH1750.elf 
+   text	   data	    bss	    dec	    hex	filename
+  24448	    468	   1996	  26912	   6920	M9_LibBH1750.elf
+Finished building: default.size.stdout
+ 
+
+23:21:56 Build Finished. 0 errors, 0 warnings. (took 203ms)
+
